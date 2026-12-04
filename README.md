@@ -67,7 +67,7 @@ Python и другие компоненты ставить не нужно — �
 
 ## Установка
 
-1. Скачайте `TrackToast-1.0-Setup.exe` со [страницы релизов GitHub](https://github.com/stemax7/TrackToast/releases/latest).
+1. Скачайте `TrackToast-1.0-Setup.exe` со страницы релизов: [Get.TrackToast.Ru](https://Get.TrackToast.Ru).
 2. Запустите установщик. Если появится синее окно «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае». Так Windows реагирует на любые программы без платной цифровой подписи.
 3. После установки значок ♫ появится в трее. Если его не видно, загляните в скрытые значки (стрелка ^ у часов).
 
@@ -105,7 +105,7 @@ Python и другие компоненты ставить не нужно — �
 2. Повторите проблему.
 3. Нажмите «Открыть папку логов…» и приложите файлы из `%TEMP%\TrackToast\` к сообщению.
 
-Сообщить о проблеме или предложить идею: [Issues](https://github.com/stemax7/TrackToast/issues) или [Hello@TrackToast.Ru](mailto:Hello@TrackToast.Ru).
+Сообщить о проблеме или предложить идею: [Issues](https://gitverse.ru/stemax/TrackToast/issues) или [Hello@TrackToast.Ru](mailto:Hello@TrackToast.Ru).
 
 ## Лицензия
 
