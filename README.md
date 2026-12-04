@@ -67,8 +67,7 @@ Python и другие компоненты ставить не нужно — �
 
 ## Установка
 
-1. Скачайте `TrackToast-1.0-Setup.exe` со страницы релизов:
-   [GitHub](https://github.com/stemax7/TrackToast/releases/latest) · [GitVerse](https://gitverse.ru/stemax/TrackToast/releases).
+1. Скачайте `TrackToast-1.0-Setup.exe` со [страницы релизов GitHub](https://github.com/stemax7/TrackToast/releases/latest).
 2. Запустите установщик. Если появится синее окно «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае». Так Windows реагирует на любые программы без платной цифровой подписи.
 3. После установки значок ♫ появится в трее. Если его не видно, загляните в скрытые значки (стрелка ^ у часов).
 
