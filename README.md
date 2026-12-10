@@ -7,7 +7,7 @@
 
 <p align="center"><img src="docs/demo.gif" alt="Уведомление TrackToast при смене трека" width="460"></p>
 
-<p align="center"><a href="https://Get.TrackToast.Ru"><img src="docs/download.png" alt="Скачать TrackToast v1.0 — 30,5 МБ" width="360"></a></p>
+<p align="center"><a href="https://Get.TrackToast.Ru"><img src="docs/download.png" alt="Скачать TrackToast v1.1 — 30,5 МБ" width="360"></a></p>
 
 <p align="center">Бесплатно · без рекламы · без регистрации<br>
 Релизы: <a href="https://gitverse.ru/stemax/TrackToast/releases">GitVerse</a> · <a href="https://github.com/stemax7/TrackToast/releases/latest">GitHub</a></p>
@@ -70,11 +70,11 @@ TrackToast устроен иначе. Это отдельная небольша
 
 Проверить, что файл не подменён, можно по контрольной сумме. Выполните в PowerShell в папке с установщиком:
 ```powershell
-Get-FileHash .\TrackToast-1.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\TrackToast-1.1-Setup.exe -Algorithm SHA256
 ```
 Результат должен совпасть:
 ```
-826D02F5BFFBB297699E083907E9942A188AFBC64E22AD88F4A7C6CC6CCACEE0
+B440D4BC805BE4CCA03E884C7D7D1B004C65CD78A1C4BBF4792472624462D233
 ```
 
 ## Чтобы уведомления не пропадали
