@@ -10,7 +10,7 @@
 <p align="center"><a href="https://Get.TrackToast.Ru"><img src="docs/download.png" alt="Скачать TrackToast v1.1 — 30,5 МБ" width="360"></a></p>
 
 <p align="center">Бесплатно · без рекламы · без регистрации<br>
-Страница программы: <a href="https://TrackToast.ru">TrackToast.ru</a> · Релизы: <a href="https://Get.TrackToast.Ru">Get.TrackToast.Ru</a> · <a href="https://github.com/stemax7/TrackToast/releases/latest">GitHub</a></p>
+Страница программы: <a href="https://TrackToast.ru">TrackToast.ru</a></p>
 
 > Независимый проект. Не является официальным продуктом Яндекса и не связан с компанией «Яндекс».
 
