@@ -10,7 +10,7 @@
 <p align="center"><a href="https://Get.TrackToast.Ru"><img src="docs/download.png" alt="Скачать TrackToast v1.1 — 30,5 МБ" width="360"></a></p>
 
 <p align="center">Бесплатно · без рекламы · без регистрации<br>
-Релизы: <a href="https://gitverse.ru/stemax/TrackToast/releases">GitVerse</a> · <a href="https://github.com/stemax7/TrackToast/releases/latest">GitHub</a></p>
+Страница программы: <a href="https://Get.TrackToast.Ru">Get.TrackToast.Ru</a> · Релизы: <a href="https://github.com/stemax7/TrackToast/releases/latest">GitHub</a></p>
 
 > Независимый проект. Не является официальным продуктом Яндекса и не связан с компанией «Яндекс».
 
@@ -108,7 +108,7 @@ Python и другие компоненты не нужны — всё уже в
 
 Включите в настройках режим отладки, повторите проблему, нажмите «Открыть папку логов…» и приложите файлы к сообщению.
 
-Написать: [Issues](https://gitverse.ru/stemax/TrackToast/issues) или [Hello@TrackToast.Ru](mailto:Hello@TrackToast.Ru).
+Написать: [Issues](https://github.com/stemax7/TrackToast/issues) или [Hello@TrackToast.Ru](mailto:Hello@TrackToast.Ru).
 
 ## Поддержать автора
 
