@@ -60,7 +60,8 @@
     gap: 48px; align-items: center;
   }
   .hero .logo { width: 88px; height: auto; filter: drop-shadow(0 6px 16px rgba(109, 63, 212, .35)); }
-  .hero h1 { font-size: clamp(1.5rem, 6vw, 2.7rem); font-weight: 800; line-height: 1.15; margin: 14px 0 10px; letter-spacing: -.01em; }
+  .hero h1 { font-size: clamp(1.25rem, 5.2vw, 2.1rem); font-weight: 800; line-height: 1.15; margin: 14px 0 10px; letter-spacing: -.01em; white-space: nowrap; }
+  .hero h1 img.note { display: inline-block; width: .85em; height: .85em; border-radius: 18%; vertical-align: -.08em; }
   .hero .tagline { font-size: 1.08rem; color: var(--muted); margin: 0 0 22px; max-width: 30em; }
   .hero .tagline b { color: var(--fg); }
   .dl-btn { display: inline-block; }
@@ -91,10 +92,10 @@
     text-decoration: none; color: var(--fg);
     padding: 7px 0; border-bottom: 1px dashed var(--border);
     break-inside: avoid;
-    transition: color .15s;
+    transition: color .15s, transform .15s ease;
   }
   nav.toc a:last-child { border-bottom: none; }
-  nav.toc a:hover { color: var(--accent); }
+  nav.toc a:hover { color: var(--accent); transform: translateY(-2px); }
   nav.toc a .no { color: var(--accent); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
   /* ---------- sections ---------- */
@@ -164,7 +165,7 @@
   <div class="hero-inner">
     <div>
       <img class="logo" src="icon.png" alt="Иконка TrackToast" width="88" height="88">
-      <h1>Что играет ♫ TrackToast</h1>
+      <h1>Что играет <img class="note" src="icon.png" alt="♫"> TrackToast</h1>
       <p class="tagline"><b>Музыка на виду.</b><br>
       Яндекс Музыка играет в фоне — TrackToast показывает, что именно, и даёт переключить трек, не отрываясь от дел.</p>
 
