@@ -44,7 +44,7 @@
   .hero .logo { width: 96px; filter: drop-shadow(0 4px 14px rgba(122, 63, 240, .3)); }
   .hero .tagline { font-size: 1.06rem; color: var(--muted); margin: 4px auto 14px; max-width: 560px; }
   .demo {
-    width: 185px; border-radius: 10px; border: 1px solid var(--border);
+    width: 460px; max-width: 88vw; border-radius: 10px; border: 1px solid var(--border);
     box-shadow: var(--shadow); display: block; margin: 14px auto 6px;
   }
   .dl-btn img { width: 300px; max-width: 78vw; border-radius: 12px; box-shadow: 0 8px 22px rgba(255, 122, 26, .35); }
@@ -67,13 +67,12 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 16px 16px 12px; box-shadow: var(--shadow);
   }
-  .card .ico { font-size: 1.5rem; }
   .card p { margin: 6px 0 0; color: var(--muted); font-size: 0.93rem; }
   .card ul { margin: 8px 0 2px; padding-left: 18px; }
   .card li { font-size: 0.92rem; margin: 4px 0; }
 
   .shot {
-    max-width: 420px; width: 100%; border-radius: 12px; border: 1px solid var(--border);
+    max-width: 170px; width: 100%; border-radius: 12px; border: 1px solid var(--border);
     box-shadow: var(--shadow); display: block; margin: 18px auto;
   }
   code {
@@ -99,12 +98,12 @@
   <img class="logo" src="icon.png" alt="Иконка TrackToast">
   <h1>Что играет ♫ TrackToast</h1>
   <p class="tagline"><b>Музыка на виду.</b><br>
-  Яндекс Музыка играет в фоне — TrackToast показывает, что именно, и даёт переключить трек, не отрываясь от дела.</p>
+  Яндекс Музыка играет в фоне — TrackToast показывает, что именно, и даёт переключить трек, не отрываясь от дел.</p>
 
   <img class="demo" src="demo.gif" alt="Пример уведомления TrackToast при смене трека">
 
   <a class="dl-btn" href="https://Get.TrackToast.Ru"><img src="download.png" alt="Скачать TrackToast v1.1 — 30,5 МБ"></a>
-  <p class="under-btn">Бесплатно · без рекламы · без регистрации · <a href="https://github.com/stemax7/TrackToast/releases">релизы на GitHub</a></p>
+  <p class="under-btn">Бесплатно · без рекламы · без регистрации<br><a href="https://github.com/stemax7/TrackToast/releases">релизы на GitHub</a></p>
 </div>
 
 <main>
@@ -127,7 +126,6 @@
   <h2 id="features">Почему с ним удобно</h2>
   <div class="grid">
     <div class="card">
-      <div class="ico">👁</div>
       <h3>Видно, не открывая плеер</h3>
       <ul>
         <li>Беззвучное уведомление при смене трека: обложка, название, исполнитель, длительность.</li>
@@ -136,7 +134,6 @@
       </ul>
     </div>
     <div class="card">
-      <div class="ico">🎛</div>
       <h3>Управление в один клик</h3>
       <ul>
         <li>«Назад», «пауза/играть», «дальше» — на уведомлении и в меню трея.</li>
@@ -145,7 +142,6 @@
       </ul>
     </div>
     <div class="card">
-      <div class="ico">🤫</div>
       <h3>Не отвлекает</h3>
       <ul>
         <li>Одно уведомление обновляется на месте — без стопки в углу.</li>
@@ -154,7 +150,6 @@
       </ul>
     </div>
     <div class="card">
-      <div class="ico">🛠</div>
       <h3>Работает сам</h3>
       <ul>
         <li>Запускается с Windows, сам поднимается после сбоя.</li>
@@ -163,15 +158,12 @@
       </ul>
     </div>
     <div class="card">
-      <div class="ico">🎨</div>
       <h3>Под тему Windows</h3>
       <ul>
         <li>Значок трея подстраивается под светлую/тёмную тему.</li>
-        <li>Эта страница тоже следует за системной темой.</li>
       </ul>
     </div>
     <div class="card">
-      <div class="ico">🔒</div>
       <h3>Безопасен по устройству</h3>
       <ul>
         <li>Читает данные из системного канала Windows (тот же, что и медиакнопки клавиатуры).</li>
@@ -213,7 +205,6 @@
   <ul>
     <li>Windows 10 или 11, 64-бит.</li>
     <li>Яндекс Музыка: десктопное приложение или сайт в Chrome / Edge. Для сайта отметьте браузер в списке источников в настройках TrackToast.</li>
-    <li>Python и другие компоненты не нужны — всё уже внутри установщика.</li>
   </ul>
 
   <h2 id="limits">Честно об ограничениях</h2>
@@ -227,7 +218,7 @@
 
   <h2 id="feedback">Если что-то не так</h2>
   <p>Включите в настройках режим отладки, повторите проблему, нажмите «Открыть папку логов…» и приложите файлы к сообщению.</p>
-  <p>Написать можно на <a href="mailto:Hello@TrackToast.Ru">Hello@TrackToast.Ru</a> или создать на GitHub <a href="https://github.com/stemax7/TrackToast/issues">задачу с пояснением или пожеланием</a> (это так называемый «issue» — так принято оформлять обратную связь у разработчиков).</p>
+  <p>Написать можно на <a href="mailto:Hello@TrackToast.Ru">Hello@TrackToast.Ru</a> или создать задачу (issue) на <a href="https://github.com/stemax7/TrackToast/issues">GitHub</a> с замечанием или пожеланием.</p>
 
   <h2>Поддержать автора</h2>
   <p>Программа бесплатная. Если она пригодилась, можно угостить разработчика кофе: <a href="https://Coffee.TrackToast.Ru">Coffee.TrackToast.Ru</a>.</p>
