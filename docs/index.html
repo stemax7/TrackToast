@@ -7,77 +7,116 @@
 <meta name="description" content="TrackToast показывает, что сейчас играет в Яндекс Музыке: беззвучное уведомление при смене трека, подсказка в трее с позицией воспроизведения, кнопки управления. Бесплатно, Windows 10/11.">
 <style>
   :root {
-    --bg: #ffffff; --fg: #1b1b1b; --muted: #5a5a5a; --accent: #6b3fd4;
-    --card: #f5f3fa; --border: #e4e0ef; --code: #f0eef6;
+    --bg: #fbf9ff; --fg: #201a2e; --muted: #6d6780;
+    --accent: #7a3ff0; --accent2: #ff7a1a;
+    --card: #ffffff; --border: #eae5f6; --code: #f3effc;
+    --hero1: #f6f1ff; --hero2: #fff3ea; --shadow: 0 6px 24px rgba(90, 60, 160, .08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #16141c; --fg: #eae8f2; --muted: #a8a4b8; --accent: #a68cf0;
-      --card: #201d29; --border: #332f42; --code: #262233;
+      --bg: #14111d; --fg: #ece9f4; --muted: #9d97b0;
+      --accent: #a78bfa; --accent2: #ff9a4d;
+      --card: #1e1a2b; --border: #322c46; --code: #272138;
+      --hero1: #1d1830; --hero2: #241a20; --shadow: 0 6px 24px rgba(0, 0, 0, .35);
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.65;
+    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
-  h1 { font-size: 1.9rem; margin: 12px 0 4px; text-align: center; }
-  h2 { font-size: 1.35rem; margin-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  h3 { font-size: 1.05rem; margin-bottom: 6px; }
-  p, li { font-size: 1rem; }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
+  main { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin: 10px 0 6px; }
+  h2 { font-size: 1.35rem; margin: 44px 0 14px; }
+  h3 { font-size: 1.02rem; margin: 0 0 4px; }
+  p, li { font-size: 0.99rem; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
   a { color: var(--accent); }
-  .center { text-align: center; }
-  .muted { color: var(--muted); }
-  .logo { width: 112px; }
-  .demo { max-width: 460px; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-  .shot { max-width: 560px; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-  .btn {
-    display: inline-block; margin: 18px 0 6px; padding: 14px 42px;
-    background: var(--accent); color: #fff; border-radius: 10px;
-    font-size: 1.15rem; font-weight: 600; text-decoration: none;
+
+  /* хиро-блок */
+  .hero {
+    margin: 0 -20px 28px; padding: 44px 20px 34px;
+    background: linear-gradient(160deg, var(--hero1), var(--hero2));
+    border-bottom: 1px solid var(--border);
+    text-align: center;
   }
-  .btn small { display: block; font-size: 0.8rem; font-weight: 400; opacity: 0.85; }
-  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; margin-top: 24px; }
-  .toc a { white-space: nowrap; }
-  code, .hash {
+  .hero .logo { width: 96px; filter: drop-shadow(0 4px 14px rgba(122, 63, 240, .3)); }
+  .hero .tagline { font-size: 1.06rem; color: var(--muted); margin: 4px auto 14px; max-width: 560px; }
+  .demo {
+    width: 185px; border-radius: 10px; border: 1px solid var(--border);
+    box-shadow: var(--shadow); display: block; margin: 14px auto 6px;
+  }
+  .dl-btn img { width: 300px; max-width: 78vw; border-radius: 12px; box-shadow: 0 8px 22px rgba(255, 122, 26, .35); }
+  .dl-btn { display: inline-block; margin-top: 14px; }
+  .under-btn { margin: 12px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .under-btn a { color: var(--muted); }
+
+  /* содержание-чипы */
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 26px 0 6px; }
+  .toc a {
+    text-decoration: none; font-size: 0.86rem; padding: 6px 14px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 999px; color: var(--fg); transition: border-color .15s;
+  }
+  .toc a:hover { border-color: var(--accent); }
+
+  /* карточки фич */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 16px 12px; box-shadow: var(--shadow);
+  }
+  .card .ico { font-size: 1.5rem; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 0.93rem; }
+  .card ul { margin: 8px 0 2px; padding-left: 18px; }
+  .card li { font-size: 0.92rem; margin: 4px 0; }
+
+  .shot {
+    max-width: 420px; width: 100%; border-radius: 12px; border: 1px solid var(--border);
+    box-shadow: var(--shadow); display: block; margin: 18px auto;
+  }
+  code {
     background: var(--code); border-radius: 5px; padding: 2px 7px;
     font-family: Consolas, monospace; font-size: 0.88em; word-break: break-all;
   }
-  .hash { display: inline-block; margin-top: 6px; }
-  blockquote {
-    border-left: 3px solid var(--accent); margin: 18px 0; padding: 8px 16px;
-    background: var(--card); color: var(--muted);
+  .hash {
+    display: inline-block; margin-top: 8px; background: var(--code);
+    border-radius: 8px; padding: 8px 12px;
+    font-family: Consolas, monospace; font-size: 0.8rem; word-break: break-all;
   }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+  blockquote {
+    border-left: 3px solid var(--accent2); margin: 30px 0 0; padding: 12px 16px;
+    background: var(--card); color: var(--muted); border-radius: 0 10px 10px 0;
+    font-size: 0.92rem;
+  }
+  footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
 </style>
 </head>
 <body>
-<main>
 
-  <p class="center"><img class="logo" src="icon.png" alt="Иконка TrackToast"></p>
+<div class="hero">
+  <img class="logo" src="icon.png" alt="Иконка TrackToast">
   <h1>Что играет ♫ TrackToast</h1>
-  <p class="center"><b>Музыка на виду.</b><br>
+  <p class="tagline"><b>Музыка на виду.</b><br>
   Яндекс Музыка играет в фоне — TrackToast показывает, что именно, и даёт переключить трек, не отрываясь от дела.</p>
 
-  <p class="center"><img class="demo" src="demo.gif" alt="Уведомление TrackToast при смене трека"></p>
+  <img class="demo" src="demo.gif" alt="Пример уведомления TrackToast при смене трека">
 
-  <p class="center">
-    <a class="btn" href="https://github.com/stemax7/TrackToast/releases/download/v1.1/TrackToast-1.1-Setup.exe">Скачать TrackToast 1.1<small>Windows 10/11, 64-bit · 30,5 МБ · бесплатно</small></a>
-  </p>
-  <p class="center muted">Без рекламы · без регистрации · <a href="https://Get.TrackToast.Ru">все версии</a></p>
+  <a class="dl-btn" href="https://Get.TrackToast.Ru"><img src="download.png" alt="Скачать TrackToast v1.1 — 30,5 МБ"></a>
+  <p class="under-btn">Бесплатно · без рекламы · без регистрации · <a href="https://github.com/stemax7/TrackToast/releases">релизы на GitHub</a></p>
+</div>
+
+<main>
 
   <nav class="toc">
-    <b>Содержание:</b>
-    <a href="#about">Зачем это</a> ·
-    <a href="#features">Возможности</a> ·
-    <a href="#install">Установка</a> ·
-    <a href="#smartscreen">Окно Windows</a> ·
-    <a href="#focus">Уведомления пропадают</a> ·
-    <a href="#requirements">Требования</a> ·
-    <a href="#limits">Ограничения</a> ·
+    <a href="#about">Зачем это</a>
+    <a href="#features">Возможности</a>
+    <a href="#install">Установка</a>
+    <a href="#smartscreen">Окно Windows</a>
+    <a href="#focus">Уведомления пропадают</a>
+    <a href="#requirements">Требования</a>
+    <a href="#limits">Ограничения</a>
     <a href="#feedback">Обратная связь</a>
   </nav>
 
@@ -86,42 +125,63 @@
   <p>TrackToast устроен иначе. Это отдельная небольшая программа, которая живёт рядом с плеером и делает одно дело: показывает, что играет, и даёт этим управлять. Клиент Яндекс Музыки она не трогает, поэтому его обновления ей не страшны. Не требует логина, пароля и токенов. Работает и с десктопным приложением, и с сайтом в Chrome или Edge.</p>
 
   <h2 id="features">Почему с ним удобно</h2>
-  <h3>Видно, не открывая плеер</h3>
-  <ul>
-    <li>При смене трека — беззвучное уведомление: обложка, название, исполнитель, длительность.</li>
-    <li>Наведите курсор на значок в трее — увидите трек и сколько прошло: «1:23 / 4:05». Даже на паузе.</li>
-    <li>Пропустили уведомление — кликните по значку: оно покажется снова, с текущей позицией и кнопками управления.</li>
-    <li>Запустили TrackToast из «Пуска», а он уже работает — покажет, что играет.</li>
-  </ul>
-  <h3>Управление в один клик</h3>
-  <ul>
-    <li>Кнопки «назад», «пауза/играть» и «дальше» прямо на уведомлении.</li>
-    <li>Те же команды — в меню значка в трее.</li>
-    <li>Клик по уведомлению разворачивает Яндекс Музыку, даже если она свёрнута в трей.</li>
-    <li>«Назад» действительно переходит к предыдущему треку, а не перематывает текущий в начало, как в самой Яндекс Музыке.</li>
-  </ul>
-  <p class="center"><img class="shot" src="toast_buttons.jpg" alt="Уведомление с кнопками управления"></p>
-  <h3>Не отвлекает</h3>
-  <ul>
-    <li>Одно уведомление обновляется на месте — никакой стопки в углу экрана.</li>
-    <li>Быстро листаете треки подряд — увидите только тот, на котором остановились.</li>
-    <li>Свой режим «Не беспокоить»: молчит, пока открыто выбранное приложение (созвон, игра) или что-то развёрнуто на весь экран основного монитора.</li>
-    <li>По умолчанию реагирует только на Яндекс Музыку: видео в браузере или в Telegram уведомлений не вызывает.</li>
-    <li>Значок в трее сам подстраивается под светлую или тёмную тему Windows.</li>
-  </ul>
-  <h3>Работает и не напоминает о себе</h3>
-  <ul>
-    <li>Запускается вместе с Windows и сам поднимается после сбоя.</li>
-    <li>Повторный запуск не плодит копий, а после перезапуска Проводника значок остаётся в трее.</li>
-    <li>Все настройки — в одном окне с тремя вкладками, без правки файлов.</li>
-    <li>Бонус: подсказка, как выровнять громкость треков средствами самой Windows.</li>
-  </ul>
-  <h3>Безопасен по устройству</h3>
-  <ul>
-    <li>Данные о треке Яндекс Музыка сама передаёт в Windows — через тот же системный канал, что обслуживает медиакнопки клавиатуры. TrackToast только читает их оттуда.</li>
-    <li>Неофициальный API Яндекса не используется.</li>
-    <li>Не выходит в интернет и ничего никуда не отправляет.</li>
-  </ul>
+  <div class="grid">
+    <div class="card">
+      <div class="ico">👁</div>
+      <h3>Видно, не открывая плеер</h3>
+      <ul>
+        <li>Беззвучное уведомление при смене трека: обложка, название, исполнитель, длительность.</li>
+        <li>Наведите курсор на значок в трее — «1:23 / 4:05». Даже на паузе.</li>
+        <li>Пропустили — кликните по значку: покажется снова, с позицией и кнопками.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ico">🎛</div>
+      <h3>Управление в один клик</h3>
+      <ul>
+        <li>«Назад», «пауза/играть», «дальше» — на уведомлении и в меню трея.</li>
+        <li>Клик по уведомлению разворачивает Яндекс Музыку.</li>
+        <li>«Назад» идёт к предыдущему треку, а не перематывает текущий.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ico">🤫</div>
+      <h3>Не отвлекает</h3>
+      <ul>
+        <li>Одно уведомление обновляется на месте — без стопки в углу.</li>
+        <li>«Не беспокоить»: молчит при выбранном приложении или полном экране.</li>
+        <li>Реагирует только на Яндекс Музыку, а не на любое видео.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ico">🛠</div>
+      <h3>Работает сам</h3>
+      <ul>
+        <li>Запускается с Windows, сам поднимается после сбоя.</li>
+        <li>Не плодит копий, переживает перезапуск Проводника.</li>
+        <li>Настройки — в одном окне с вкладками.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ico">🎨</div>
+      <h3>Под тему Windows</h3>
+      <ul>
+        <li>Значок трея подстраивается под светлую/тёмную тему.</li>
+        <li>Эта страница тоже следует за системной темой.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ico">🔒</div>
+      <h3>Безопасен по устройству</h3>
+      <ul>
+        <li>Читает данные из системного канала Windows (тот же, что и медиакнопки клавиатуры).</li>
+        <li>Не использует неофициальный API Яндекса.</li>
+        <li>Не выходит в интернет и ничего никуда не отправляет.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p><img class="shot" src="toast_buttons.jpg" alt="Уведомление с кнопками управления"></p>
 
   <h2 id="install">Установка</h2>
   <ol>
@@ -167,7 +227,7 @@
 
   <h2 id="feedback">Если что-то не так</h2>
   <p>Включите в настройках режим отладки, повторите проблему, нажмите «Открыть папку логов…» и приложите файлы к сообщению.</p>
-  <p>Написать: <a href="https://github.com/stemax7/TrackToast/issues">Issues</a> или <a href="mailto:Hello@TrackToast.Ru">Hello@TrackToast.Ru</a>.</p>
+  <p>Написать можно на <a href="mailto:Hello@TrackToast.Ru">Hello@TrackToast.Ru</a> или создать на GitHub <a href="https://github.com/stemax7/TrackToast/issues">задачу с пояснением или пожеланием</a> (это так называемый «issue» — так принято оформлять обратную связь у разработчиков).</p>
 
   <h2>Поддержать автора</h2>
   <p>Программа бесплатная. Если она пригодилась, можно угостить разработчика кофе: <a href="https://Coffee.TrackToast.Ru">Coffee.TrackToast.Ru</a>.</p>
