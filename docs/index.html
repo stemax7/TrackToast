@@ -1,355 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Что играет ♫ TrackToast — музыка на виду</title>
-<meta name="description" content="TrackToast показывает, что сейчас играет в Яндекс Музыке: уведомление при смене трека, подсказка в трее с позицией воспроизведения, кнопки управления. Поддержка официального клиента, Яндекс Музыка RS и сайта в браузере. Бесплатно, Windows 10/11.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f7f5fb;
-    --fg: #221c30;
-    --muted: #6d6780;
-    --accent: #6d3fd4;
-    --accent-soft: #efe9fb;
-    --card: #ffffff;
-    --border: #e6e1f0;
-    --code: #f1edf9;
-    --shadow: 0 10px 34px rgba(60, 40, 120, .10);
-    --toast-shadow: 0 14px 34px rgba(60, 40, 120, .14), 0 2px 6px rgba(60, 40, 120, .08);
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171320;
-      --fg: #ece9f4;
-      --muted: #9d97b0;
-      --accent: #a78bfa;
-      --accent-soft: #262038;
-      --card: #1f1a2d;
-      --border: #332c46;
-      --code: #282138;
-      --shadow: 0 10px 34px rgba(0, 0, 0, .4);
-      --toast-shadow: 0 14px 34px rgba(0, 0, 0, .5);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font-family: "Golos Text", "Segoe UI", system-ui, sans-serif;
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
-  img { max-width: 100%; display: block; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  main .wrap { max-width: 780px; }
-
-  /* ---------- hero ---------- */
-  .hero { border-bottom: 1px solid var(--border); background:
-      radial-gradient(900px 500px at 85% -10%, var(--accent-soft), transparent 60%); }
-  .hero-inner {
-    max-width: 1100px; margin: 0 auto; padding: 56px 24px 48px;
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: 48px; align-items: center;
-  }
-  .hero .logo { width: 88px; height: auto; filter: drop-shadow(0 6px 16px rgba(109, 63, 212, .35)); }
-  .hero h1 { font-size: clamp(1.25rem, 5.2vw, 2.1rem); font-weight: 800; line-height: 1.15; margin: 14px 0 10px; letter-spacing: -.01em; white-space: nowrap; }
-  .hero h1 img.note { display: inline-block; width: .85em; height: .85em; border-radius: 18%; vertical-align: -.08em; }
-  .hero .tagline { font-size: 1.08rem; color: var(--muted); margin: 0 0 22px; max-width: 40em; }
-  .hero .tagline b { color: var(--fg); }
-  .callout {
-    margin: 18px 0; padding: 16px 20px;
-    background: var(--accent-soft); border: 1px solid var(--border);
-    border-radius: var(--radius); color: var(--fg);
-    font-size: 1.03rem; line-height: 1.62;
-  }
-  .dl-btn { display: inline-block; }
-  .dl-btn img { width: 300px; height: auto; max-width: 78vw; border-radius: 12px; box-shadow: 0 10px 26px rgba(255, 122, 26, .38); transition: transform .18s ease; }
-  .dl-btn:hover img { transform: translateY(-2px); }
-  .under-btn { margin: 14px 0 0; color: var(--muted); font-size: .93rem; }
-  .under-btn .under-center { display: inline-block; width: fit-content; text-align: center; }
-  .under-btn a { color: var(--muted); }
-
-  .demo-card {
-    margin: 0;
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--toast-shadow); padding: 14px; transform: rotate(1.6deg);
-    transition: transform .25s ease;
-  }
-  .demo-card:hover { transform: rotate(0deg); }
-  .demo-card img { border-radius: 8px; width: 100%; height: auto; }
-  .demo-card .cap { font-size: .82rem; color: var(--muted); margin: 10px 4px 2px; }
-
-  /* ---------- содержание ---------- */
-  nav.toc {
-    margin: 34px 0 0; padding: 10px 22px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    column-count: 2; column-gap: 36px;
-  }
-  nav.toc a {
-    display: flex; align-items: baseline; gap: 10px;
-    text-decoration: none; color: var(--fg);
-    padding: 7px 0; border-bottom: 1px dashed var(--border);
-    break-inside: avoid;
-    transition: color .15s, transform .15s ease;
-  }
-  nav.toc a:last-child { border-bottom: none; }
-  nav.toc a:hover { color: var(--accent); transform: translateY(-2px); }
-  nav.toc a .no { color: var(--accent); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-  /* ---------- sections ---------- */
-  h2 {
-    font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em;
-    margin: 52px 0 16px; display: flex; align-items: baseline; gap: 12px;
-  }
-  h2 .no { font-size: .85rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  p, li { font-size: .99rem; }
-  ul, ol { padding-left: 22px; margin: 8px 0; }
-  li { margin: 5px 0; }
-
-  /* ---------- feature cards as Windows toasts ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 18px 0; }
-  .card {
-    display: flex; gap: 14px; align-items: flex-start;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
-  }
-  .card .ic {
-    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px;
-    background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center;
-  }
-  .card .ic svg { width: 22px; height: 22px; }
-  .card h3 { font-size: 1rem; font-weight: 700; margin: 2px 0 6px; }
-  .card ul { margin: 0; padding-left: 18px; }
-  .card li { font-size: .92rem; margin: 4px 0; color: var(--muted); }
-  .card li::marker { color: var(--accent); }
-
-  .shot { max-width: 280px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border);
-    box-shadow: var(--shadow); display: block; margin: 34px auto; }
-
-  code {
-    background: var(--code); border-radius: 5px; padding: 2px 7px;
-    font-family: Consolas, monospace; font-size: .88em; word-break: break-all;
-  }
-  .hash {
-    display: inline-block; margin-top: 8px; background: var(--code);
-    border-radius: 8px; padding: 8px 12px;
-    font-family: Consolas, monospace; font-size: .8rem; word-break: break-all;
-  }
-  blockquote {
-    border-left: 3px solid #ff7a1a; margin: 32px 0 0; padding: 12px 16px;
-    background: var(--card); color: var(--muted); border-radius: 0 10px 10px 0;
-    font-size: .92rem;
-  }
-  a.coffee {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 10px 20px; margin-top: 4px;
-    border: 1px solid #ff7a1a; border-radius: 999px;
-    color: var(--fg); text-decoration: none; font-weight: 500;
-    transition: transform .15s ease, background .15s ease;
-  }
-  a.coffee svg { width: 18px; height: 18px; color: #ff7a1a; }
-  a.coffee:hover { transform: translateY(-2px); background: rgba(255, 122, 26, .12); }
-
-  footer { margin-top: 56px; padding: 20px 0 40px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: .9rem; text-align: center; }
-  footer a { color: var(--muted); }
-
-  @media (max-width: 860px) {
-    .dbr { display: none; }
-    .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 40px 24px 36px; }
-    .demo-card { transform: none; max-width: 480px; }
-    nav.toc { column-count: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-    .demo-card { transform: none; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Что играет ♫ TrackToast для Windows. Уведомления о треках Яндекс Музыки, мини-плеер, синхронный текст песни и управление с другого компьютера.">
+  <title>Что играет ♫ TrackToast 2.2 · Музыка на виду</title>
+  <link rel="icon" href="visuals/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-<header class="hero">
-  <div class="hero-inner">
-    <div>
-      <img class="logo" src="icon.png" alt="Иконка TrackToast" width="88" height="88">
-      <h1>Что играет <img class="note" src="icon.png" alt="♫"> TrackToast</h1>
-      <p class="tagline"><b>Музыка на виду.</b><br>
-      Яндекс&nbsp;Музыка играет в фоне, а TrackToast<br class="dbr"> показывает, что именно, давая переключить трек,<br class="dbr"> не отрываясь от дел. Работает с официальным<br class="dbr"> и альтернативным (RS) приложениями Яндекс&nbsp;Музыки,<br class="dbr"> не изменяя их, а также с сайтом сервиса в браузерах</p>
-
-      <a class="dl-btn" href="https://getlatest.tracktoast.ru/"><img src="download.png" alt="Скачать TrackToast для Windows 10 и 11"></a>
-      <p class="under-btn"><span class="under-center">Бесплатно · без рекламы · без регистрации<br><a href="https://github.com/stemax7/TrackToast/releases">Релизы на GitHub</a></span></p>
-    </div>
-
-    <figure class="demo-card">
-      <img src="demo.gif" alt="Пример уведомления TrackToast при смене трека" width="460" height="280">
-      <figcaption class="cap">Уведомление при смене трека с кнопками управления</figcaption>
-    </figure>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 4.6 10.3 3.5v7.7H2zm9.7-1.3L22 2v9.2H11.7zM2 12.6h8.3v7.9L2 19.3zm9.7 0H22V22l-10.3-1.4z"/></symbol>
+</svg>
+<a class="skip" href="#about">К содержанию</a>
+<header id="top">
+  <div class="wrap head">
+    <a class="brand" href="#top" aria-label="Что играет ♫ TrackToast, в начало">Что играет <img src="visuals/logo.png" alt="♫" width="36" height="36"> TrackToast</a>
+    <nav id="nav" aria-label="Разделы сайта">
+      <a href="#features">Возможности</a><a href="#network">Пульт</a><a href="#install">Установка</a><a href="#faq">Вопросы</a>
+    </nav>
+    <a class="github" href="https://github.com/stemax7/TrackToast/releases" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
   </div>
 </header>
-
 <main>
-<div class="wrap">
-
-  <nav class="toc">
-    <a href="#about"><span class="no">01</span>Зачем это</a>
-    <a href="#features"><span class="no">02</span>Возможности</a>
-    <a href="#install"><span class="no">03</span>Установка</a>
-    <a href="#smartscreen"><span class="no">04</span>Окно Windows</a>
-    <a href="#focus"><span class="no">05</span>Уведомления пропадают</a>
-    <a href="#requirements"><span class="no">06</span>Требования</a>
-    <a href="#limits"><span class="no">07</span>Ограничения</a>
-    <a href="#feedback"><span class="no">08</span>Обратная связь</a>
-  </nav>
-
-  <h2 id="about"><span class="no">01</span> Рядом с плеером, отдельно от плеера</h2>
-  <p>Приложение Яндекс&nbsp;Музыки само по себе не показывает всплывающее уведомление, когда начинает играть новый трек. Поэтому приходится на что-то идти: переключаться в плеер ради названия, выводить трек в статус Discord или ставить моды и расширения, которые вмешиваются в работу клиента.</p>
-  <div class="callout">TrackToast устроен проще. Это отдельная маленькая программа, которая ставится как обычное приложение Windows и работает сама по себе, рядом с плеером. <b>Она оставляет клиент нетронутым</b> — не меняет его файлы и настройки, — поэтому обновления плеера ей не страшны. Для запуска не нужны логин, пароль и токены.</div>
-  <p>Поддерживаются официальное приложение Яндекс&nbsp;Музыки, альтернативный клиент Яндекс&nbsp;Музыка RS и сайт music.yandex.ru в Chrome или Edge. Выбор клиента — на вкладке «Основные» в настройках, без переустановки TrackToast.</p>
-
-  <p><img class="shot" src="TrackToast-scrn.png" alt="Уведомление с кнопками управления" width="728" height="452"></p>
-
-  <h2 id="features"><span class="no">02</span> Почему с ним удобно</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-      <div>
-        <h3>Видно, не открывая плеер</h3>
-        <ul>
-          <li>Всплывающее уведомление при смене трека: обложка, название, исполнитель, длительность.</li>
-          <li>Наведите курсор на значок в трее — увидите трек и время: «1:23/4:05». Даже на паузе.</li>
-          <li>Пропустили уведомление — кликните по значку: покажется текущий трек с его позицией.</li>
-        </ul>
+  <section class="hero" id="about" aria-labelledby="tag">
+    <div class="wrap hero-inner">
+      <div class="pitch">
+        <div class="eyebrow"><svg><use href="#win"/></svg> TrackToast 2.2 для Windows</div>
+        <h1 id="tag">Музыка<br><em>на виду.</em></h1>
+        <p>Узнавайте, что играет в Яндекс Музыке, переключайте треки и меняйте громкость, не&nbsp;открывая плеер. Даже если музыка играет на&nbsp;другом компьютере.</p>
+        <div class="actions">
+          <a class="cta" href="#install" data-download><svg><use href="#down"/></svg>Скачать для Windows</a>
+          <a class="watch" href="#features"><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor" stroke="none"/></svg>Как это работает</a>
+        </div>
+        <div class="free">Бесплатно <i>·</i> Без рекламы <i>·</i> Без регистрации</div>
+      </div>
+      <button class="hero-player zoom" aria-label="Увеличить снимок мини-плеера"><img src="visuals/02-mini-player.webp" width="776" height="428" alt="Мини-плеер TrackToast: обложка, трек, шкала времени и кнопки"></button>
+    </div>
+  </section>
+  <section class="wrap section" id="features">
+    <div class="intro"><div><div class="kicker">Уведомления TrackToast</div><h2>От названия трека<br>до мини-плеера</h2></div>
+      <p>При смене песни появляется компактная карточка. Щёлкните по ноте в трее, чтобы открыть мини-плеер. Любой из этих видов можно оставить на экране.</p>
+    </div>
+    <div class="demos">
+      <div class="choices" role="group" aria-label="Выбор демонстрации">
+        <button data-demo="change" aria-pressed="true"><b>Смена трека</b><span>Новая песня меняет содержимое карточки на месте. Её можно закрепить в любом углу экрана.</span></button>
+        <button data-demo="hover" aria-pressed="false"><b>Кнопки при наведении</b><span>Наведите указатель на карточку, чтобы появились кнопки. Пока указатель здесь, окно не закроется.</span></button>
+        <button data-demo="seek" aria-pressed="false"><b>Перемотка</b><span>Потяните ползунок, если плеер разрешает перемотку. Щелчок по времени справа покажет, сколько осталось.</span></button>
+        <button data-demo="volume" aria-pressed="false"><b>Громкость</b><span>Прокрутите колёсико над уведомлением. Изменится громкость плеера в микшере, а не всей системы.</span></button>
+      </div>
+      <figure class="stage" data-sequence="change">
+        <img class="frame" loading="lazy" src="visuals/change_0.webp" alt="Демонстрация смены трека">
+        <figcaption><button class="motion" type="button">Пауза</button><span>Демонстрация без звука</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="tint" id="lyrics">
+    <div class="wrap split section">
+      <figure class="art" data-sequence="lines">
+        <img class="frame" src="visuals/lines_0.webp" loading="lazy" alt="Текущая и следующая строки песни на крупной обложке" width="856" height="856">
+        <figcaption><button class="motion">Пауза</button><span>Текст песни</span></figcaption>
+      </figure>
+      <div><div class="kicker">Крупная обложка</div><h2>Текст песни в такт музыке</h2>
+        <p>Не разобрали слова? Щёлкните по обложке, чтобы увеличить её. На ней можно увидеть строку, которая звучит сейчас, и следующую за ней. Если перемотать песню, текст перейдёт к нужному месту.</p>
+        <p class="fine">По умолчанию поиск выключен. С вашего согласия TrackToast отправляет название, исполнителя и длительность песни сервису LRCLIB. Синхронный текст есть не у каждой записи.</p>
       </div>
     </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></div>
-      <div>
-        <h3>Управление в один клик</h3>
-        <ul>
-          <li>Кнопки «назад», «пауза/играть» и «дальше» — на уведомлении и в меню значка в трее.</li>
-          <li>Кнопки на уведомлении настраиваются: показывать всегда или только по клику на значок в трее, либо отключить совсем.</li>
-          <li>Клик по уведомлению разворачивает окно плеера, даже если оно свёрнуто в трей.</li>
-          <li>«Назад» действительно идёт к предыдущему треку, а не перематывает текущий в начало — для официального клиента и для RS учтён свой порог.</li>
-        </ul>
+  </section>
+  <section class="wrap section split" id="network">
+    <div><div class="kicker">Пульт по локальной сети</div><h2>Музыка общая.<br>Пульт у каждого.</h2>
+      <p><strong>В офисе</strong> колонки подключены к одному компьютеру. Подключитесь к нему через TrackToast, и название песни появится у вас на экране. Звонит телефон? Приглушите музыку прямо со своего рабочего места.</p>
+      <p><strong>Дома</strong> музыка играет в гостиной, а вы переключаете треки с ноутбука. Устанавливать на него Яндекс Музыку не нужно.</p>
+      <p>Каждому можно разрешить управление или оставить только просмотр. Если кто-то нажмёт паузу через TrackToast, на карточке появится имя его компьютера.</p>
+      <details><summary>Как соединить два компьютера</summary><ol>
+        <li>Установите версию 2.2 на обоих ПК в одной частной сети. Откройте «Настройки → Локальная сеть».</li>
+        <li>На компьютере с музыкой разрешите подключения, на пульте включите поиск. На обоих ПК нажмите «Применить».</li>
+        <li>На пульте выберите «Сопряжение». Сверьте шесть цифр на двух экранах. Если они совпадают и вы ждали запрос, разрешите доступ на источнике.</li>
+        <li>На пульте в меню значка откройте «Источник воспроизведения» и выберите нужный ПК. Само сопряжение источник не переключает.</li>
+      </ol></details>
+    </div>
+    <figure class="devices" data-sequence="lan">
+      <div class="device"><span>На ноутбуке</span><img src="visuals/04a-remote.webp" alt="На пульте выбран источник Гостиная" loading="lazy" width="776" height="428"></div>
+      <div class="device"><span>На компьютере с музыкой</span><img class="frame" src="visuals/lan_0.webp" alt="На источнике показаны команды с ноутбука" loading="lazy" width="776" height="428"></div>
+      <figcaption><button class="motion">Пауза</button><span>Команды с другого ПК</span></figcaption>
+    </figure>
+  </section>
+  <section class="tint">
+    <div class="wrap section" id="settings">
+      <div class="intro"><div><div class="kicker">Настройки</div><h2>Как удобно вам</h2></div><p>Выберите монитор и угол, задайте время показа, назначьте горячие клавиши и укажите, когда вас не беспокоить. Настройки подсказки в трее и уведомления независимы.</p></div>
+      <div class="gallery">
+        <button class="zoom"><img loading="lazy" src="visuals/05-menu.webp" width="616" height="820" alt="Общее меню значка и карточки"><span>Меню <svg><use href="#enlarge"/></svg></span></button>
+        <button class="zoom"><img loading="lazy" src="visuals/06-settings.webp" width="1620" height="1376" alt="Настройки уведомлений"><span>Уведомления <svg><use href="#enlarge"/></svg></span></button>
+        <button class="zoom"><img loading="lazy" src="visuals/07-about.webp" width="980" height="1216" alt="О программе TrackToast 2.2"><span>О программе <svg><use href="#enlarge"/></svg></span></button>
       </div>
     </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-      <div>
-        <h3>Не отвлекает</h3>
-        <ul>
-          <li>Уведомление обновляется, не меняя позиции на экране: новый трек приходит в ту же карточку.</li>
-          <li>Быстро листаете треки подряд — увидите только тот, на котором остановились.</li>
-          <li>Свой режим «Не беспокоить»: молчит при полноэкранном окне на основном мониторе или при выбранном приложении на переднем плане. Клик по значку трея при этом всё равно покажет трек.</li>
-          <li>По умолчанию следит только за Яндекс&nbsp;Музыкой: видео в браузере или звук из Telegram уведомлений не вызывают.</li>
-        </ul>
-      </div>
+  </section>
+  <section class="wrap section facts">
+    <article><div class="kicker">Программа</div><h2>Работает отдельно от плеера</h2><p>TrackToast получает данные о треке от Windows. Не меняет файлы клиента и не требует логина, пароля или токена Яндекса.</p><p>TrackToast 2.2 полностью переписан на Rust. Размер установщика всего 4,8&nbsp;МБ. За минуту фоновой работы на тестовом ПК с Windows 10 без подключённых пультов программа занимала в среднем 4,9&nbsp;МБ памяти. При открытии окон расход меняется.</p></article>
+    <article id="privacy"><div class="kicker">Конфиденциальность</div><h2>Что передаётся по сети</h2><p>История прослушивания не ведётся. Проверка обновлений запускается по кнопке. Поиск текстов и локальная сеть изначально выключены.</p>
+      <details><summary>Кому видны треки и имена ПК</summary><p>При разрешённых подключениях в сети видны имя ПК и его открытый идентификатор. Данные о треке, обложка и команды передаются после сопряжения по зашифрованному соединению. Аудиопоток не передаётся.</p><p>Другие подключённые пульты могут получить сетевое имя и идентификатор инициатора команды. Псевдонимы остаются локальными. Отключение подписей меняет только показ. Обложки могут оставаться во временной папке Windows.</p></details>
+    </article>
+  </section>
+  <section class="install" id="install"><div class="wrap section split">
+    <div><div class="kicker">Установка и обновление</div><h2>Что играет <img class="inline-note" src="visuals/logo.png" alt="♫"> TrackToast</h2>
+      <p id="requirements">Для 64-разрядной Windows 10 версии 1809 и новее. Проверено на Windows 10 22H2. Версия 2.2 на Windows 11 пока не проверялась.</p>
+      <a class="cta" data-download href="https://github.com/stemax7/TrackToast/releases"><svg><use href="#down"/></svg>Скачать для Windows</a>
+      <p class="fine release-status">Версия 2.2 · 4,8 МБ · Windows x64</p>
     </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="4" height="6" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/></svg></div>
-      <div>
-        <h3>Работает сам</h3>
-        <ul>
-          <li>Может запускаться вместе с Windows.</li>
-          <li>Не плодит копий при повторном запуске, а после перезапуска Проводника значок остаётся в трее.</li>
-          <li>Все настройки — в одном окне с четырьмя вкладками: «Основные», «Уведомления», «Управление» и «Программа».</li>
-          <li>Цвет значка в трее можно выбрать вручную или включить адаптивный режим под светлую или тёмную тему Windows.</li>
-          <li>Бонус: в настройках есть подсказка, как выровнять громкость треков средствами самой Windows («Тонкомпенсация»).</li>
-        </ul>
-      </div>
+    <ol class="steps">
+      <li><b>Запустите установщик</b>При обновлении до 2.2 удалять 1.2 не нужно. Оставьте прежнюю папку установки. Настройки сохранятся.</li>
+      <li><b>Найдите ноту рядом с часами</b>Если значка нет на виду, загляните в скрытые значки трея. Правая кнопка открывает меню.</li>
+      <li><b>Выберите клиент</b>Официальный клиент обычно определяется сам. Для запуска «Яндекс Музыка RS» укажите путь к файлу. Для сайта отметьте Chrome или Edge в «Медиа-источниках».</li>
+    </ol>
+  </div></section>
+  <section class="wrap section questions" id="faq">
+    <div><div class="kicker">Помощь</div><h2>Частые вопросы</h2></div>
+    <div>
+      <details id="smartscreen"><summary>Почему Windows показывает предупреждение?</summary><p>Установщик 2.2 не подписан цифровой подписью. SmartScreen может предупредить о неизвестном приложении. Проверьте источник загрузки и сравните SHA-256 с суммой для той же версии. Если файл не совпадает или источник вызывает сомнения, не запускайте его.</p><p>Команда PowerShell в папке с установщиком 2.2:</p><code>Get-FileHash .\TrackToast-2.2-Setup.exe -Algorithm SHA256</code><p>SHA-256 сборки 2.2:</p><code id="digest">B80A16165D31C19B6F362803C93E5A42349DEC864E6FDCC3021FF2FC54B7279F</code><button id="copy">Скопировать SHA-256</button></details>
+      <details id="focus"><summary>Почему пропадают уведомления?</summary><p>Нажмите на значок в трее. Если трек виден, проверьте «Показывать уведомления» и «Не беспокоить». Для карточки учитывается полноэкранное окно на выбранном мониторе. При ручном вызове эти ограничения не мешают просмотру.</p><p>Для системных уведомлений проверьте разрешения Windows и «Фокусировку внимания». Фирменная карточка от неё не зависит и не остаётся в Центре уведомлений.</p></details>
+      <details><summary>Как вернуть уведомления Windows, как в 1.2?</summary><p>В разделе «Настройки → Уведомления → Вид уведомления» выберите «Windows» и примените изменения. Время показа и место баннера определяет система. Мини-плеер и большая обложка доступны в режиме TrackToast.</p></details>
+      <details id="limits"><summary>Почему нет перемотки или части исполнителей?</summary><p>Для перемотки плеер должен сообщить длительность и разрешить смену позиции. Если он не передаёт позицию, расчёт времени может расходиться с показаниями плеера. Иногда Windows получает только первого исполнителя. На пульте проверьте, выдано ли право управления.</p></details>
+      <details><summary>Можно показывать музыку из браузера?</summary><p>Отметьте браузер в «Основные → Медиа-источники». Windows сообщает приложение, но не всегда позволяет различить вкладки. Уведомление может появиться и для YouTube. Работа в браузерах на версии 2.2 отдельно не проверялась.</p></details>
+      <details><summary>Как проверить обновления или удалить программу?</summary><p>Откройте «О программе → Проверить обновления…». Версия проверяется на GitHub, при недоступности источника на Freesoft. Загрузка открывается в браузере.</p><p>Для удаления откройте «Параметры → Приложения» в Windows. Настройки и сохранённые разрешения остаются в профиле. Если доступ больше не нужен, сначала удалите пары в разделе «Локальная сеть».</p></details>
     </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-      <div>
-        <h3>Под ваш клиент</h3>
-        <ul>
-          <li>Официальная Яндекс&nbsp;Музыка, альтернативный клиент Яндекс&nbsp;Музыка RS или сайт в Chrome / Edge.</li>
-          <li>На вкладке «Основные» выбирается клиент и путь к нему. Запуск по клику, разворачивание окна и управление переключаются на выбранный клиент целиком.</li>
-          <li>Для RS достаточно один раз указать путь к его файлу .exe — TrackToast сам находит его окно и подхватывает управление.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Безопасен по устройству</h3>
-        <ul>
-          <li>Читает данные о треке из системного канала Windows — того самого, что обслуживает медиакнопки клавиатуры.</li>
-          <li>Не использует неофициальный API Яндекса.</li>
-          <li>Сама по себе программа в интернет не выходит и ничего никуда не отправляет. В сеть обращается только по нажатию кнопки «Проверить обновления…»</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <h2 id="install"><span class="no">03</span> Установка</h2>
-  <ol>
-    <li>Скачайте установочный файл по кнопке выше.</li>
-    <li>Запустите установщик. Если появится синее окно Windows — см. следующий раздел.</li>
-    <li>Значок ♫ появится в трее. Если его не видно, загляните в скрытые значки (стрелка ^ у часов).</li>
-  </ol>
-  <p>Для официального приложения обычно ничего настраивать не нужно. Для сайта в браузере отметьте Chrome или Edge в блоке «Медиа-источники» на вкладке «Основные». Для Яндекс&nbsp;Музыка RS на этой же вкладке выберите «Яндекс&nbsp;Музыка RS» и укажите путь к его .exe.</p>
-  <p>Обновление: скачайте новую версию и установите поверх старой — настройки сохранятся. Проверить наличие новой версии можно вручную: «О программе» → «Проверить обновления…». Если GitHub недоступен, версия проверяется по странице на freesoft.ru. Программа сама ничего не скачивает — кнопка «Скачать» в окне проверки открывает загрузку в вашем браузере.</p>
-  <p>Удаление — стандартное: «Параметры» → «Приложения» → «Что играет ♫ TrackToast».</p>
-
-  <h2 id="smartscreen"><span class="no">04</span> Почему появляется окно Windows</h2>
-  <p>При первом запуске Windows может показать синее окно «Система Windows защитила ваш компьютер». Это SmartScreen: он так реагирует на любую программу без платного сертификата подписи кода, которую скачало ещё мало людей. Об опасности это не говорит.</p>
-  <p>Нажмите ссылку «Подробнее» под текстом → «Выполнить в любом случае».</p>
-  <p>Проверить, что файл не подменён, можно по контрольной сумме. Выполните в PowerShell в папке с установщиком: <code>Get-FileHash .\TrackToast-1.2-Setup.exe -Algorithm SHA256</code><br>
-  Результат должен совпасть:<br>
-  <span class="hash">DBEB377046823C554359B6D91776403DF1463F7B6BD69339246BEE9AC80159F2</span></p>
-
-  <h2 id="focus"><span class="no">05</span> Чтобы уведомления не пропадали</h2>
-  <p>Если в Windows включена фокусировка внимания, система скрывает уведомления TrackToast вместе со всеми остальными: программа работает, но трека на экране не видно. Чтобы это исправить:</p>
-  <ol>
-    <li><b>Добавьте TrackToast в приоритетные.</b> «Параметры» → «Система» → «Фокусировка внимания» → «Настройте список приоритетов» → «Приложения» → «Добавить приложение». TrackToast появится в этом списке только после первого показанного уведомления.<br>
-    В Windows 11: «Параметры» → «Система» → «Уведомления» → «Задать приоритетные уведомления».</li>
-    <li><b>Оставьте минимум автоматических правил.</b> Правила «В это время», «При дублировании экрана», «Когда я играю в игру» и полноэкранный режим сами включают фокусировку — и уведомления пропадают без видимой причины.</li>
-    <li><b>Для включённых правил выберите «Только приоритет»</b>, а не «Только будильники»: во втором режиме молчат даже приоритетные приложения.</li>
-  </ol>
-  <p>Если уведомления мешают в игре или в кино, вместо системных правил включите «Не беспокоить» в самом TrackToast — он заглушит только себя.</p>
-
-  <h2 id="requirements"><span class="no">06</span> Требования</h2>
-  <ul>
-    <li>Windows 10 или 11, 64-бит.</li>
-    <li>Один из источников музыки: официальное приложение Яндекс&nbsp;Музыки, клиент Яндекс&nbsp;Музыка RS (нужно указать путь к его .exe в настройках) или сайт в Chrome / Edge (браузер нужно отметить в «Медиа-источниках»).</li>
-  </ul>
-
-  <h2 id="limits"><span class="no">07</span> Честно об ограничениях</h2>
-  <ul>
-    <li><b>Время показа уведомления</b> задаёт Windows: «Специальные возможности» → «Показывать уведомления в течение».</li>
-    <li><b>Несколько исполнителей одного трека</b> иногда приходят неполным списком — так их передаёт Яндекс&nbsp;Музыка.</li>
-    <li><b>Сайт в браузере</b>: Windows не сообщает, какая именно вкладка играет. Если браузер разрешён в «Медиа-источниках», TrackToast покажет и трек с YouTube или другого сайта в этом браузере.</li>
-    <li><b>Время трека расчётное</b>: оно отсчитывается с момента, когда TrackToast узнал о треке. Ручная перемотка ползунком внутри трека не учитывается.</li>
-    <li><b>«Моя волна»</b>: назад можно вернуться примерно на три трека — это ограничение Яндекса. В альбомах и плейлистах «назад» работает по очереди.</li>
-  </ul>
-
-  <h2 id="feedback"><span class="no">08</span> Если что-то не так</h2>
-  <p>Включите в настройках режим отладки (вкладка «Программа»), повторите проблему, нажмите «Открыть папку логов…» и приложите файлы к сообщению.</p>
-  <p>Написать можно на <a href="mailto:Hello@TrackToast.Ru">Hello@TrackToast.Ru</a> или создать задачу (issue) на <a href="https://github.com/stemax7/TrackToast/issues">GitHub.</a></p>
-
-  <h2><span class="no">09</span> Поддержать автора</h2>
-  <p>Программа бесплатная. Если она пригодилась — угостите разработчика кофе:</p>
-  <p><a class="coffee" href="https://Coffee.TrackToast.Ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Coffee.TrackToast.Ru</a></p>
-
-  <blockquote>Независимый проект. Не является официальным продуктом Яндекса и не связан с компанией «Яндекс». Распространяется бесплатно в виде готового установщика, исходный код не публикуется. «Яндекс», «Яндекс&nbsp;Музыка» и связанные обозначения принадлежат их правообладателям и упоминаются только для описания совместимости.</blockquote>
-
-  <footer>
-    <a href="https://TrackToast.ru">TrackToast.ru</a> · © 2026 stemax · Размещено в каталоге <a href="https://freesoft.ru">freesoft.ru</a>
-  </footer>
-
-</div>
+  </section>
 </main>
+<footer id="feedback"><div class="wrap">
+  <div class="footrow"><div><h2>Обратная связь</h2><p>Напишите, что произошло и какой версией вы пользуетесь.</p><a href="mailto:Hello@TrackToast.ru">Hello@TrackToast.ru</a> · <a href="https://github.com/stemax7/TrackToast/issues">GitHub Issues</a></div>
+  <a class="coffee" href="https://Coffee.TrackToast.ru"><svg viewBox="0 0 24 24"><path d="M3 9h14v5a7 7 0 0 1-14 0zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg>Угостить автора кофе</a></div>
+  <div class="legal"><span><a href="https://TrackToast.ru">TrackToast.ru</a> · © 2026 stemax · Размещено в каталоге <a href="https://freesoft.ru">freesoft.ru</a></span><span>Независимый проект. Неофициальное приложение, не связанное с Яндекс.</span></div>
+</div></footer>
+<dialog id="download" aria-labelledby="dl-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+  <img src="visuals/logo.png" width="58" height="58" alt="">
+  <h2 id="dl-title">Скачать TrackToast</h2>
+  <p id="dl-description">Версия 2.2 · 4,8 МБ. Установщик для Windows x64. Если у вас уже есть версия 1.2, установите обновление поверх неё.</p>
+  <a id="installer" class="cta" href="https://github.com/stemax7/TrackToast/releases/download/v2.2/TrackToast-2.2-Setup.exe"><svg><use href="#down"/></svg><span>Скачать версию 2.2</span></a>
+  <a class="versions" href="https://github.com/stemax7/TrackToast/releases">Все версии на GitHub</a>
+</dialog>
+<dialog id="preview" aria-label="Просмотр снимка"><button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button><img alt=""></dialog>
 </body>
 </html>
