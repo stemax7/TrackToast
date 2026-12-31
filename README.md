@@ -7,7 +7,7 @@
 
 <p align="center"><img src="docs/visuals/02-mini-player.webp" alt="Мини-плеер TrackToast с обложкой, перемоткой и кнопками управления" width="460"></p>
 
-<p align="center"><strong><a href="https://github.com/stemax7/TrackToast/releases/download/v2.2/TrackToast-2.2-Setup.exe">Скачать TrackToast 2.2 для Windows x64 · 4,8 МБ</a></strong><br>
+<p align="center"><strong><a href="https://getlatest.tracktoast.ru/">Скачать TrackToast 2.2 для Windows x64 · 4,8 МБ</a></strong><br>
 Бесплатно · без рекламы · без регистрации</p>
 
 <p align="center"><a href="https://tracktoast.ru/">Сайт и демонстрации</a> · <a href="https://github.com/stemax7/TrackToast/releases/tag/v2.2">Что нового в 2.2</a> · <a href="https://github.com/stemax7/TrackToast/releases">Все версии</a></p>

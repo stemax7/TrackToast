@@ -20,9 +20,6 @@ function followHash() {
 addEventListener('hashchange', followHash);
 followHash();
 
-for (const link of $$('[data-download]')) {
-  link.onclick = e => {e.preventDefault(); $('#download').showModal();};
-}
 for (const button of $$('.zoom')) {
   button.onclick = () => {
     const from = button.querySelector('img'), target = $('#preview img');
